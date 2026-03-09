@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>একটা ছোট কথা</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:center;
+max-width:400px;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:10px;
+background:#ff4b6e;
+color:white;
+cursor:pointer;
+}
+
+#no{
+position:relative;
+}
+
+.heart{
+position:absolute;
+color:red;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2 id="title">একটা ছোট অনুরোধ</h2>
+<p id="text">এই লিংকে ক্লিক করার জন্য ধন্যবাদ 🙂</p>
+
+<button onclick="next()">পরবর্তী</button>
+
+<div id="final" style="display:none">
+
+<h2>তুমি কি আমার সাথে একটা নতুন গল্প শুরু করতে চাও? ❤️</h2>
+
+<button onclick="yes()">YES ❤️</button>
+<button id="no" onmouseover="moveNo()">NO 🙂</button>
+
+</div>
+
+<button onclick="playMusic()">🎵 Music</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a2b7b4bb.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let step=0;
+
+function next(){
+
+step++;
+
+if(step==1){
+title.innerHTML="আসলে...";
+text.innerHTML="আমি অনেক দিন ধরে তোমাকে একটা কথা বলতে চাইছিলাম।";
+}
+
+else if(step==2){
+title.innerHTML="কিন্তু...";
+text.innerHTML="সামনে বলার সাহস কখনো পাইনি।";
+}
+
+else if(step==3){
+title.innerHTML="তুমি জানো?";
+text.innerHTML="তুমি আমার জীবনের সবচেয়ে ভালো বন্ধু।";
+}
+
+else if(step==4){
+title.innerHTML="আর একটা কথা...";
+text.innerHTML="তোমার সাথে কথা বললে আমার দিনটা অনেক ভালো হয়ে যায়।";
+}
+
+else if(step==5){
+title.innerHTML="সত্যি বলতে...";
+text.innerHTML="আমি তোমাকে একটু অন্যভাবে দেখতে শুরু করেছি ❤️";
+}
+
+else if(step==6){
+
+title.style.display="none";
+text.style.display="none";
+document.querySelector("button").style.display="none";
+
+document.getElementById("final").style.display="block";
+
+}
+
+}
+
+function moveNo(){
+
+let x=Math.random()*200-100;
+let y=Math.random()*200-100;
+
+document.getElementById("no").style.transform=
+"translate("+x+"px,"+y+"px)";
+
+}
+
+function yes(){
+
+document.body.innerHTML="<h1 style='text-align:center;font-family:Arial;'>❤️ তুমি আমার দিনটা সবচেয়ে সুন্দর করে দিলে ❤️</h1>";
+
+}
+
+function playMusic(){
+
+document.getElementById("music").play();
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},5000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
